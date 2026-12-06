@@ -116,6 +116,25 @@ footer{padding:28px 0 100px;text-align:center;color:var(--mute);font-size:13.5px
  .fab{display:block}
  .call span{display:none}
 }
+
+/* products */
+.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 0 18px;padding-bottom:2px}
+.tabs button{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #d9ccb8;background:#fff;color:var(--pine);font:700 14.5px "DM Sans",sans-serif;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:#fff}
+.prods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;background:#fff;border:1.5px solid #ece2d3;border-radius:18px;padding:14px 16px}
+.pr b{display:block;font:600 17px Fredoka,sans-serif;color:var(--pine)}
+.pr small{color:var(--mute);font-size:13.5px}
+.pr .tg{display:inline-block;margin-top:6px;font-size:11.5px;font-weight:700;color:#1d8a55;background:#e3f5ea;border-radius:999px;padding:2px 9px}
+.pr .r{display:flex;align-items:center;gap:10px}
+.pr em{font-style:normal;font:700 18px Fredoka,sans-serif;color:var(--coral);white-space:nowrap}
+.add{width:44px;height:44px;border-radius:14px;border:0;background:var(--mint);color:var(--pine);font:700 22px Fredoka,sans-serif;cursor:pointer}
+.add.on{background:var(--pine);color:#fff}
+.bag{position:fixed;inset-inline:16px;bottom:16px;z-index:31;display:none;max-width:560px;margin:0 auto}
+.bag a{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:58px;padding:0 10px 0 22px;border-radius:999px;background:#1ea952;color:#fff;font-weight:700;text-decoration:none;box-shadow:0 16px 30px -14px rgba(0,0,0,.55)}
+.bag span{background:rgba(255,255,255,.2);border-radius:999px;padding:8px 14px;font-size:14px}
+body.has-bag .fab{display:none!important}
+@media(max-width:860px){.prods{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -173,6 +192,15 @@ footer{padding:28px 0 100px;text-align:center;color:var(--mute);font-size:13.5px
   <div class="gift"><div><b>Buying a pet as a gift?</b><br><span>We wrap it beautifully, cage and all.</span></div><a data-wa data-msg="Hi ForeverPet, I'd like to get a pet as a gift." href="#">Ask about gifts</a></div>
 </div></section>
 
+<section id="products" style="padding-top:clamp(56px,8vw,96px)"><div class="wrap">
+  <span class="k">Order ahead</span>
+  <h2>Pick what you need, we'll have it ready.</h2>
+  <p class="sub">Tap + on anything, then send your list on WhatsApp in one message. We'll confirm the price and have it ready for pickup or delivery.</p>
+  <div class="tabs" role="group" aria-label="Product type" id="tabs"></div>
+  <div class="prods" id="prods"></div>
+  <p class="note">Example items and prices. ForeverPet's real stock goes here.</p>
+</div></section>
+
 <section id="reviews"><div class="wrap">
   <span class="k">Reviews</span>
   <h2>What people say on Google.</h2>
@@ -191,11 +219,26 @@ footer{padding:28px 0 100px;text-align:center;color:var(--mute);font-size:13.5px
 
 <footer>ForeverPet Shop &amp; Spa · Zarif, Beirut<br>Sample site by Stratity</footer>
 <div class="fab"><a data-wa href="#">WhatsApp ForeverPet</a></div>
+<div class="bag" id="bag"><a id="bagA" href="#" target="_blank" rel="noopener"><span id="bagN">0 items</span>Send my order on WhatsApp</a></div>
 
 <script>
 {
 const N='96181623886',D="Hi ForeverPet, I saw your website and I'd like to ask about";
 document.querySelectorAll('[data-wa]').forEach(a=>{a.href='https://wa.me/'+N+'?text='+encodeURIComponent(a.dataset.msg||D);a.target='_blank';a.rel='noopener'});
+
+const P={'Cat food':[['Dry cat food','2 kg bag','$12'],['Dry cat food','10 kg bag','$48'],['Wet cat food','Pack of 12 pouches','$9'],['Kitten food','1.5 kg bag','$11']],
+'Dog food':[['Dry dog food','3 kg bag','$14'],['Dry dog food','15 kg bag','$55'],['Dog treats','Chew sticks, 10 pieces','$4'],['Puppy food','2 kg bag','$12']],
+'Pets':[['Hamster','With care guide','$10','Available now'],['Hamster cage','With wheel and bottle','$25'],['Budgie pair','Healthy and hand-fed','$30','Ask first'],['Goldfish','Bowl starter kit','$15']],
+'Care':[['Cat litter','10 L clumping','$8'],['Litter box','With cover','$18'],['Shampoo','Gentle, for cats and dogs','$7'],['Toys','Mixed pack','$6']]};
+const tabs=document.getElementById('tabs'),prods=document.getElementById('prods'),bag=new Map();let cur=Object.keys(P)[0];
+function draw(){tabs.innerHTML=Object.keys(P).map(k=>`<button type="button" aria-pressed="${k===cur}">${k}</button>`).join('');
+ tabs.querySelectorAll('button').forEach(b=>b.onclick=()=>{cur=b.textContent;draw()});
+ prods.innerHTML=P[cur].map(p=>{const id=p[0]+' ('+p[1]+')';return `<div class="pr"><div><b>${p[0]}</b><small>${p[1]}</small>${p[3]?`<br><span class="tg">${p[3]}</span>`:''}</div><div class="r"><em>${p[2]}</em><button type="button" class="add${bag.has(id)?' on':''}" data-id="${id}" aria-label="Add ${id}">${bag.has(id)?'✓':'+'}</button></div></div>`}).join('');
+ prods.querySelectorAll('.add').forEach(b=>b.onclick=()=>{const id=b.dataset.id;bag.has(id)?bag.delete(id):bag.set(id,1);draw();upd()})}
+function upd(){const n=bag.size,el=document.getElementById('bag');el.style.display=n?'block':'none';document.body.classList.toggle('has-bag',n>0);
+ document.getElementById('bagN').textContent=n+(n===1?' item':' items');
+ document.getElementById('bagA').href='https://wa.me/'+N+'?text='+encodeURIComponent('Hi ForeverPet, I\'d like to order:\n'+[...bag.keys()].map(x=>'- '+x).join('\n'))}
+draw();
 const H=[['Sunday','10 am to 12 pm',10,12],['Monday','10 am to 6 pm',10,18],['Tuesday','10 am to 6 pm',10,18],['Wednesday','10 am to 6 pm',10,18],['Thursday','10 am to 6 pm',10,18],['Friday','10 am to 6 pm',10,18],['Saturday','10 am to 6 pm',10,18]];
 let d=new Date(),h=d.getHours();try{const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Beirut',weekday:'short',hour:'numeric',hour12:false}).formatToParts(d);const w=p.find(x=>x.type==='weekday').value;h=+p.find(x=>x.type==='hour').value;d=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(w)}catch(e){d=d.getDay()}
 document.getElementById('hrs').innerHTML=H.map((x,i)=>`<div class="${i===d?'today':''}"><span>${x[0]}</span><span>${x[1]}</span></div>`).join('');
