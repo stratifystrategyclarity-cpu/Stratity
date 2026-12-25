@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stratity · فيديوهات</title>
+<meta name="claude:search" content="A bilingual Arabic and English portfolio of short vertical videos by Stratity, for Quran and Arabic academies and podcasts. Each video sits in a full-width band in its own colours, with sound and pause buttons, then what we make, how we work and a WhatsApp button.">
+<meta name="description" content="فيديوهات قصيرة لأكاديميات القرآن والعربية والبودكاست: مونتاج، نص متزامن مع الصوت، وأغلفة.">
+<meta property="og:title" content="Stratity · فيديوهات">
+<meta property="og:description" content="فيديوهات قصيرة لأكاديميات القرآن والعربية والبودكاست.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://stratifystrategyclarity-cpu.github.io/Stratity/videos/">
+<meta property="og:image" content="https://stratifystrategyclarity-cpu.github.io/Stratity/videos/media/og.jpg">
+<link rel="icon" href="media/logo.webp">
+<link rel="preload" href="fonts/plex-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Plex;font-weight:400;font-display:swap;src:url(fonts/plex-arabic-400.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:Plex;font-weight:700;font-display:swap;src:url(fonts/plex-arabic-700.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:Plex;font-weight:400;font-display:swap;src:url(fonts/plex-latin-400.woff2);unicode-range:U+0000-024F,U+2010-2026}
+@font-face{font-family:Plex;font-weight:700;font-display:swap;src:url(fonts/plex-latin-700.woff2);unicode-range:U+0000-024F,U+2010-2026}
+@font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(fonts/archivo.woff2)}
+
+:root{--red:#d91c27}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#000;color:#f3eee8;font:17px/1.7 Plex,Tahoma,sans-serif;overflow-x:clip}
+:lang(en) body{line-height:1.55}
+a{color:inherit}
+h1,h2,p{margin:0;text-wrap:pretty}
+h1,h2{font-weight:700;line-height:1.25;text-wrap:balance}
+h1{font-size:clamp(32px,5.4vw,56px)}
+h2{font-size:clamp(27px,3.9vw,42px)}
+:lang(en) h1,:lang(en) h2{font-family:Archivo,Arial,sans-serif;font-stretch:82%;font-weight:750;line-height:1.08}
+:lang(en) h1{font-size:clamp(36px,5.8vw,62px)}
+:lang(en) h2{font-size:clamp(30px,4.3vw,48px)}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:max(5vw,20px)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:6px 24px;border:0;border-radius:999px;font:700 16px/1.3 Plex,Tahoma,sans-serif;text-decoration:none;cursor:pointer}
+.wa{background:var(--red);color:#fff}
+
+/* top bar takes the first video's colour */
+nav{background:var(--bg);color:var(--ink)}
+nav .wrap{display:flex;align-items:center;gap:10px;min-height:72px}
+nav img{width:36px;height:36px}
+nav b{font:800 21px Archivo,sans-serif;font-stretch:78%;letter-spacing:.04em;margin-inline-end:auto}
+nav button{background:none;color:inherit;padding-inline:12px}
+
+/* one room per video */
+.room{background:var(--bg);color:var(--ink);padding-block:clamp(56px,8vw,104px)}
+.room.first{padding-top:clamp(20px,4vw,48px)}
+.room .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:clamp(32px,8vw,112px);align-items:center}
+.room:nth-of-type(even) .show{order:-1}
+.room:nth-of-type(even) .wrap{grid-template-columns:minmax(0,360px) minmax(0,1fr)}
+.say{display:grid;gap:18px;justify-items:start}
+.say p{color:var(--soft);max-width:34em}
+.say .lead{color:var(--ink);font-size:clamp(18px,2vw,21px)}
+.say .note{font-size:15px}
+.about{display:grid;gap:8px;margin-top:14px}
+.about b{font-size:19px}
+.show{width:100%;max-width:360px;margin-inline:auto}
+video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:20px;background:var(--bg);cursor:pointer;box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 16%,transparent)}
+.ctl{display:flex;gap:8px;margin-top:14px}
+.ctl .snd{flex:1;background:var(--accent);color:var(--on)}
+.ctl .ply{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ink) 40%,transparent)}
+
+/* what we make, how we work */
+.plain{padding-block:clamp(60px,8vw,104px)}
+.plain h2{margin-bottom:28px}
+.make{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px clamp(28px,6vw,80px)}
+.make b,.steps b{display:block;font-size:20px;line-height:1.4;margin-bottom:4px}
+.make span,.steps span{color:#bdb3aa}
+.how{background:#f3eee8;color:#1b1412}
+.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.steps li{counter-increment:s}
+.steps li::before{content:counter(s);display:block;font:800 60px/1 Archivo,sans-serif;font-stretch:78%;color:var(--red);margin-bottom:12px}
+.steps span{color:#5d504a}
+.end{background:var(--red);color:#fff;padding-block:clamp(64px,9vw,120px)}
+.end .wrap{display:grid;gap:22px;justify-items:start}
+.end p{max-width:34em}
+.end .btn{flex-wrap:wrap;column-gap:8px;background:#fff;color:#a5101a;min-height:56px;padding-inline:30px;font-size:18px}
+footer{padding-block:26px;color:#bdb3aa;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+[hidden]{display:none!important}
+
+@media(max-width:800px){
+  .room .wrap,.room:nth-of-type(even) .wrap{grid-template-columns:minmax(0,1fr);gap:28px}
+  .room:nth-of-type(even) .show{order:0}
+  .room.first .say{display:contents}
+  .room.first .about{order:3;margin-top:0}
+  .room.first .wrap{gap:20px}
+  .room.first .wa{display:none}
+  .make,.steps{grid-template-columns:minmax(0,1fr)}
+  .show{max-width:330px}
+}
+</style>
+</head>
+<body>
+<nav id="nav"><div class="wrap">
+  <img src="media/logo.webp" alt="" width="36" height="36"><b>STRATITY</b>
+  <button class="btn" id="lang" type="button">English</button>
+  <a class="btn wa" data-wa href="https://wa.me/96181713501" data-t="nav">واتساب</a>
+</div></nav>
+
+<main>
+  <div id="rooms"></div>
+
+  <section class="plain"><div class="wrap">
+    <h2 data-t="makeH">ماذا نصنع</h2>
+    <ul class="make" id="make"></ul>
+  </div></section>
+
+  <section class="plain how"><div class="wrap">
+    <h2 data-t="howH">كيف نعمل</h2>
+    <ol class="steps" id="steps"></ol>
+  </div></section>
+
+  <section class="end"><div class="wrap">
+    <h2 data-t="endH">أرسل لنا مقطعًا من درسك أو حلقتك</h2>
+    <p data-t="endP">نشاهده ونخبرك أي جزء منه يصلح فيديو قصيرًا، وكيف سيبدو.</p>
+    <a class="btn" data-wa href="https://wa.me/96181713501"><span data-t="endB">راسلنا على واتساب</span> <bdi dir="ltr">81&nbsp;713&nbsp;501</bdi></a>
+  </div></section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Stratity</span><a id="sites" href="../" data-t="sites">نصنع أيضًا مواقع للمحلات</a></div></footer>
+
+<script src="pieces.js"></script>
+<script>
+{
+// Links to send:  /videos/  Arabic    /videos/?en  English
+// /videos/?k  hides WhatsApp and the websites link, for Khamsat (also ?en&k)
+const query = new URLSearchParams(location.search);
+const onKhamsat = query.has('k');
+const WA = '96181713501';
+const TEXT = {
+  ar: {
+    title: 'Stratity · فيديوهات', other: 'English', nav: 'واتساب',
+    h1: 'درسك في فيديو قصير، تظهر كل كلمة فيه لحظة نطقها',
+    lead: 'نصنع فيديوهات عمودية لأكاديميات القرآن والعربية وللبودكاست، جاهزة للنشر على إنستغرام ويوتيوب وتيك توك.',
+    cta: 'راسلنا على واتساب', on: 'شغّل الصوت', off: 'أوقف الصوت', pause: 'إيقاف مؤقت', play: 'تشغيل',
+    makeH: 'ماذا نصنع', howH: 'كيف نعمل',
+    make: [
+      ['مقاطع من دروسك المسجّلة', 'نختار أقوى جزء من الدرس، ونقصّه، ونضيف النص على الشاشة.'],
+      ['آيات وأبيات مع الصوت', 'نص مشكول يظهر كلمة كلمة مع القارئ، ومعنى الكلمة الصعبة في مكانها.'],
+      ['مقاطع من البودكاست', 'لقطات عمودية من الحلقة، بنص عربي أو إنكليزي واضح لمن يشاهد بلا صوت.'],
+      ['إعلانات متحركة وأغلفة', 'إعلان قصير لدورة أو منتج من دون تصوير، وغلاف لكل فيديو بالشكل نفسه.']
+    ],
+    steps: [
+      ['ترسل المادة', 'رابط الدرس أو الحلقة، أو تسجيل صوتي مع النص.'],
+      ['نرسل لك الفيديو', 'تشاهده كاملًا وتخبرنا بما تريد تعديله.'],
+      ['تنشره أنت', 'يصلك الملف النهائي مع الغلاف، جاهزًا للنشر على حسابك.']
+    ],
+    endH: 'أرسل لنا مقطعًا من درسك أو حلقتك',
+    endP: 'نشاهده ونخبرك أي جزء منه يصلح فيديو قصيرًا، وكيف سيبدو.',
+    endK: 'أرسل رابط المقطع في رسائل خمسات، ونخبرك أي جزء منه يصلح فيديو قصيرًا، وكيف سيبدو.',
+    endB: 'راسلنا على واتساب', sites: 'نصنع أيضًا مواقع للمحلات',
+    msg: 'مرحبًا، شاهدت صفحة الفيديوهات وأريد فيديو لـ '
+  },
+  en: {
+    title: 'Stratity · Videos', other: 'عربي', nav: 'WhatsApp',
+    h1: 'Your lesson as a short video, with every word on screen as it is spoken',
+    lead: 'We make vertical videos for Quran and Arabic academies and for podcasts, ready to post on Instagram, YouTube and TikTok.',
+    cta: 'Message us on WhatsApp', on: 'Turn sound on', off: 'Turn sound off', pause: 'Pause', play: 'Play',
+    makeH: 'What we make', howH: 'How we work',
+    make: [
+      ['Clips from your recorded lessons', 'We pick the strongest part of the lesson, cut it, and put the words on screen.'],
+      ['Verses and poetry with the voice', 'Fully vowelled Arabic that appears word by word with the reciter, with hard words explained in place.'],
+      ['Clips from your podcast', 'Vertical moments from the episode, with clear Arabic or English text for people watching on mute.'],
+      ['Motion ads and covers', 'A short ad for a course or product with no filming, and a matching cover for every video.']
+    ],
+    steps: [
+      ['You send the material', 'A link to the lesson or episode, or a voice recording with its text.'],
+      ['We send you the video', 'You watch it in full and tell us what to change.'],
+      ['You post it', 'You get the final file and its cover, ready for your account.']
+    ],
+    endH: 'Send us a piece of your lesson or episode',
+    endP: 'We watch it and tell you which part would make a good short video, and how it would look.',
+    endK: 'Send the link in Khamsat messages and we tell you which part would make a good short video, and how it would look.',
+    endB: 'Message us on WhatsApp', sites: 'We also make websites for shops',
+    msg: 'Hello, I saw your videos page and I would like a video for '
+  }
+};
+const $ = id => document.getElementById(id);
+const canAutoplay = !matchMedia('(prefers-reduced-motion:reduce)').matches && !navigator.connection?.saveData;
+const colours = p => `--bg:${p.bg};--ink:${p.ink};--soft:${p.soft};--accent:${p.accent};--on:${p.on}`;
+let lang = 'ar';
+
+$('nav').style.cssText = colours(PIECES[0]);
+$('rooms').innerHTML = PIECES.map((p, i) => `
+  <section class="room${i ? '' : ' first'}" style="${colours(p)}"><div class="wrap">
+    <div class="say">${i ? '' : `
+      <h1 data-t="h1"></h1><p class="lead" data-t="lead"></p>
+      <a class="btn wa" data-wa data-t="cta"></a>`}
+      ${i ? `<h2 data-p="${i}.title"></h2><p data-p="${i}.text"></p><p class="note" data-p="${i}.note"></p>`
+          : `<div class="about"><b data-p="0.title"></b><p data-p="0.text"></p><p class="note" data-p="0.note"></p></div>`}
+    </div>
+    <div class="show">
+      <video src="media/${p.file}.mp4" poster="media/${p.file}.webp" data-p="${i}.title" muted loop playsinline preload="none"></video>
+      <div class="ctl"><button class="btn snd" type="button"></button><button class="btn ply" type="button"></button></div>
+    </div>
+  </div></section>`).join('');
+
+const shows = [...document.querySelectorAll('.show')].map(box => {
+  const s = {v: box.querySelector('video'), snd: box.querySelector('.snd'), ply: box.querySelector('.ply'), stopped: false};
+  s.v.muted = true;
+  s.label = () => {
+    s.snd.textContent = TEXT[lang][s.v.muted ? 'on' : 'off'];
+    s.ply.textContent = TEXT[lang][s.v.paused ? 'play' : 'pause'];
+  };
+  s.start = () => s.v.play().catch(() => {});
+  const toggleSound = () => {
+    if (s.v.muted) {
+      shows.forEach(o => { if (o !== s) o.v.muted = true; });
+      s.v.muted = false;
+      s.v.currentTime = 0;
+      s.stopped = false;
+      s.start();
+    } else s.v.muted = true;
+  };
+  s.snd.onclick = s.v.onclick = toggleSound;
+  s.ply.onclick = () => {
+    s.stopped = !s.v.paused;
+    if (s.stopped) s.v.pause(); else s.start();
+  };
+  for (const e of ['play', 'pause', 'volumechange']) s.v.addEventListener(e, s.label);
+  return s;
+});
+
+// play silently while on screen; stop and go silent when scrolled away
+const watcher = new IntersectionObserver(entries => entries.forEach(e => {
+  const s = shows.find(o => o.v === e.target);
+  if (e.intersectionRatio >= .4) { if (canAutoplay && !s.stopped) s.start(); }
+  else if (e.intersectionRatio < .15) { s.v.pause(); s.v.muted = true; }
+}), {threshold: [0, .15, .4]});
+shows.forEach(s => watcher.observe(s.v));
+
+const pairs = list => list.map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('');
+function render(next) {
+  lang = next;
+  const t = TEXT[lang], root = document.documentElement;
+  root.lang = lang;
+  root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.title = t.title;
+  document.querySelectorAll('[data-t]').forEach(e => { e.textContent = t[e.dataset.t]; });
+  document.querySelectorAll('[data-p]').forEach(e => {
+    const [i, key] = e.dataset.p.split('.'), text = PIECES[i][lang][key];
+    if (e.tagName === 'VIDEO') e.setAttribute('aria-label', text); else e.textContent = text;
+  });
+  $('make').innerHTML = pairs(t.make);
+  $('steps').innerHTML = pairs(t.steps);
+  $('lang').textContent = t.other;
+  $('lang').lang = lang === 'ar' ? 'en' : 'ar';
+  document.querySelectorAll('[data-wa]').forEach(a => {
+    a.href = `https://wa.me/${WA}?text=${encodeURIComponent(t.msg)}`;
+    a.hidden = onKhamsat;
+  });
+  $('sites').hidden = onKhamsat;
+  if (onKhamsat) document.querySelector('[data-t=endP]').textContent = t.endK;
+  shows.forEach(s => s.label());
+}
+$('lang').onclick = () => {
+  render(lang === 'ar' ? 'en' : 'ar');
+  try { localStorage.setItem('st-lang', lang); } catch (e) {}
+};
+let saved;
+try { saved = localStorage.getItem('st-lang'); } catch (e) {}
+render(query.has('en') ? 'en' : query.has('ar') ? 'ar' : saved === 'en' ? 'en' : 'ar');
+}
+</script>
+</body>
+</html>
