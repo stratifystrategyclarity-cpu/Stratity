@@ -20,9 +20,14 @@
 @font-face{font-family:Plex;font-weight:700;font-display:swap;src:url(fonts/plex-latin-700.woff2);unicode-range:U+0000-024F,U+2010-2026}
 @font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(fonts/archivo.woff2)}
 
-:root{--red:#d91c27}
+/* Stratity's own colours: change them here. The colours around each video are in pieces.js */
+:root{
+  --red:#d91c27;--red-deep:#a5101a;   /* buttons, step numbers, last section */
+  --base:#000;--base-ink:#f3eee8;--base-soft:#bdb3aa;   /* what we make, footer */
+  --light:#f3eee8;--light-ink:#1b1412;--light-soft:#5d504a;   /* how we work */
+}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:#000;color:#f3eee8;font:17px/1.7 Plex,Tahoma,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--base);color:var(--base-ink);font:17px/1.7 Plex,Tahoma,sans-serif;overflow-x:clip}
 :lang(en) body{line-height:1.55}
 a{color:inherit}
 h1,h2,p{margin:0;text-wrap:pretty}
@@ -68,17 +73,17 @@ video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:
 .plain h2{margin-bottom:28px}
 .make{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px clamp(28px,6vw,80px)}
 .make b,.steps b{display:block;font-size:20px;line-height:1.4;margin-bottom:4px}
-.make span,.steps span{color:#bdb3aa}
-.how{background:#f3eee8;color:#1b1412}
+.make span,.steps span{color:var(--base-soft)}
+.how{background:var(--light);color:var(--light-ink)}
 .steps{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
 .steps li{counter-increment:s}
 .steps li::before{content:counter(s);display:block;font:800 60px/1 Archivo,sans-serif;font-stretch:78%;color:var(--red);margin-bottom:12px}
-.steps span{color:#5d504a}
+.steps span{color:var(--light-soft)}
 .end{background:var(--red);color:#fff;padding-block:clamp(64px,9vw,120px)}
 .end .wrap{display:grid;gap:22px;justify-items:start}
 .end p{max-width:34em}
-.end .btn{flex-wrap:wrap;column-gap:8px;background:#fff;color:#a5101a;min-height:56px;padding-inline:30px;font-size:18px}
-footer{padding-block:26px;color:#bdb3aa;font-size:15px}
+.end .btn{flex-wrap:wrap;column-gap:8px;background:#fff;color:var(--red-deep);min-height:56px;padding-inline:30px;font-size:18px}
+footer{padding-block:26px;color:var(--base-soft);font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
 footer a{display:inline-flex;align-items:center;min-height:44px}
 [hidden]{display:none!important}
@@ -135,7 +140,7 @@ const WA = '96181713501';
 const TEXT = {
   ar: {
     title: 'Stratity · فيديوهات', other: 'English', nav: 'واتساب',
-    h1: 'درسك في فيديو قصير، تظهر كل كلمة فيه لحظة نطقها',
+    h1: 'درسك أو حلقتك في فيديو قصير يتحرك فيه كل شيء',
     lead: 'نصنع فيديوهات عمودية لأكاديميات القرآن والعربية وللبودكاست، جاهزة للنشر على إنستغرام ويوتيوب وتيك توك.',
     cta: 'راسلنا على واتساب', on: 'شغّل الصوت', off: 'أوقف الصوت', pause: 'إيقاف مؤقت', play: 'تشغيل',
     makeH: 'ماذا نصنع', howH: 'كيف نعمل',
@@ -158,7 +163,7 @@ const TEXT = {
   },
   en: {
     title: 'Stratity · Videos', other: 'عربي', nav: 'WhatsApp',
-    h1: 'Your lesson as a short video, with every word on screen as it is spoken',
+    h1: 'Your lesson or episode as a short video where everything moves',
     lead: 'We make vertical videos for Quran and Arabic academies and for podcasts, ready to post on Instagram, YouTube and TikTok.',
     cta: 'Message us on WhatsApp', on: 'Turn sound on', off: 'Turn sound off', pause: 'Pause', play: 'Play',
     makeH: 'What we make', howH: 'How we work',
@@ -181,7 +186,8 @@ const TEXT = {
   }
 };
 const $ = id => document.getElementById(id);
-const canAutoplay = !matchMedia('(prefers-reduced-motion:reduce)').matches && !navigator.connection?.saveData;
+const canAutoplay = !matchMedia('(prefers-reduced-motion:reduce)').matches 
+  && !navigator.connection?.saveData && !/2g|3g/.test(navigator.connection?.effectiveType);
 const colours = p => `--bg:${p.bg};--ink:${p.ink};--soft:${p.soft};--accent:${p.accent};--on:${p.on}`;
 let lang = 'ar';
 
